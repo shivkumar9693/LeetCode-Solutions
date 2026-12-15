@@ -1,23 +1,29 @@
 class Solution {
-    public List<String> generateParenthesis(int n) {
-        List<String> res = new ArrayList<String>();
-        recurse(res, 0, 0, "", n);
-        return res;
-    }
-    
-    public void recurse(List<String> res, int left, int right, String s, int n) {
-        if (s.length() == n * 2) {
-            res.add(s);
+     List<String>list=new ArrayList<>();
+     void res(int n,int open,String curr,int close){
+        if(curr.length()==2*n){
+            list.add(curr);
             return;
         }
-        
-        if (left < n) {
-            recurse(res, left + 1, right, s + "(", n);
+
+        if(open<n){
+              res(n,open+1,curr+"(",close);
         }
-        
-        if (right < left) {
-            recurse(res, left, right + 1, s + ")", n);
+        if(close<open){
+             res(n,open,curr+")",close+1);
         }
     }
-	 
+    
+
+    public List<String> generateParenthesis(int n) {
+        int open=0;
+        int close=0;
+
+        res(n,1,"(",0);
+        return list;
+        
+
+
+
+    }
 }
