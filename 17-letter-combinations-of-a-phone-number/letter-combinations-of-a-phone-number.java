@@ -1,8 +1,8 @@
 class Solution {
     List<String>res=new ArrayList<>();
     Map<Character,String>map=new HashMap<>();
+
     public List<String> letterCombinations(String digits) {
-   if (digits.length() == 0) return res;
         map.put('2',"abc");
         map.put('3',"def");
         map.put('4',"ghi");
@@ -12,18 +12,21 @@ class Solution {
         map.put('8',"tuv");
         map.put('9',"wxyz");
 
-        solve(digits,0,"");
+
+        sol(digits,0,"");
         return res;
 
     }
-    void solve(String digits,int pos,String curr){
-        if(pos==digits.length()){
-            res.add(curr);
+    void sol(String digit,int pos,String result){
+        if(pos==digit.length()){
+            res.add(result);
             return;
         }
-        String digit=map.get(digits.charAt(pos));
-        for(int i=0;i<digit.length();i++){
-            solve(digits,pos+1,curr+digit.charAt(i));
+
+        String curr=map.get(digit.charAt(pos));
+
+        for(int i=0;i<curr.length();i++){
+            sol(digit,pos+1,result+curr.charAt(i));
         }
     }
 }
