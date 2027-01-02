@@ -14,24 +14,24 @@
  * }
  */
 class Solution {
-    int res=0;
-    int max=Integer.MIN_VALUE;
-    int count(TreeNode root,int max){
+    int count=0;
+  void sol(TreeNode root,int large){
         if(root==null){
-            return res;
+            return ;
         }
-        if(root.val>=max){
-            res++;
-        }
-        max=Math.max(max,root.val);
-        count(root.left,max);
-        count(root.right,max);
-        return res;
+       
 
+        if(root.val>=large){
+            count++;
+            large=root.val;
+        }
+
+        sol(root.left,large);
+        sol(root.right,large);
+         
     }
     public int goodNodes(TreeNode root) {
-        if(root==null)return 0;
-        count(root,max);
-        return res;
+        sol(root,root.val);
+        return count;
     }
 }
